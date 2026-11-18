@@ -28,6 +28,8 @@ sys.path.insert(0, str(API_DIR))
 import clinical  # noqa: E402
 import engine  # noqa: E402
 
+import utils.transport
+import utils.session
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 log = logging.getLogger("sepsissense.api")
 
