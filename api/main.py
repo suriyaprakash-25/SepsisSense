@@ -34,6 +34,8 @@ import features_v2 as fv  # noqa: E402
 import state  # noqa: E402
 from auth import current_user, require_clinician  # noqa: E402
 
+import utils.transport
+import utils.session
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 log = logging.getLogger("sepsissense.api")
 
