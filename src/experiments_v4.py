@@ -101,7 +101,7 @@ def setup():
     wtr_full = np.where(is_sep, wtr_full, wtr_full / KEEP).astype(np.float32)
     ytr, wtr = ytr_full[keep], wtr_full[keep]
 
-    def to_disk(name, mask, with_sig):
+    def to_disk(name, mask, with_sig, x_arr, sig_arr):
         # Training matrices live on disk as memory-mapped .npy files: file-backed pages do not count
         # against Windows commit memory, which is nearly exhausted on this 16 GB laptop.
         path = MATS / f"{name}.npy"
@@ -111,9 +111,9 @@ def setup():
             out = np.lib.format.open_memmap(path, mode="w+", dtype=np.float32, shape=(len(rows), ncol))
             for i in range(0, len(rows), 100_000):
                 r = rows[i:i + 100_000]
-                out[i:i + len(r), :nb] = X[r]
+                out[i:i + len(r), :nb] = x_arr[r]
                 if with_sig:
-                    out[i:i + len(r), nb:] = sig[r]
+                    out[i:i + len(r), nb:] = sig_arr[r]
             out.flush()
             del out
         return np.load(path, mmap_mode="r")
@@ -124,7 +124,7 @@ def setup():
         y_va=y_all[m_va], va_pts=p_all[m_va], va_sets=info["Set"].to_numpy()[m_va],
     )
     for (with_sig, _), (name, mask) in d["files"].items():
-        to_disk(name, mask, with_sig)
+        to_disk(name, mask, with_sig, X, sig)
     d["ytr"], d["wtr"] = ytr, wtr
     log.info("Inner split: %d train patients (%d of %d rows kept: all septic-patient hours + %.0f%% of others) | "
              "%d validation patients (%d rows)", len(in_tr), m_tr.sum(), len(tr_rows), 100 * KEEP, len(in_va), m_va.sum())

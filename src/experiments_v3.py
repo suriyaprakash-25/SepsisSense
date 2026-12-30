@@ -258,7 +258,7 @@ def main() -> None:
             yt, pt = y_all[mte], p_all[mte]
             ytr_d = dilate(y_all[mtr], p_all[mtr])
             med_s = np.nanmedian(Xs, axis=0); med_s = np.where(np.isfinite(med_s), med_s, 0.0).astype(np.float32)
-            imp = lambda A, c: np.ascontiguousarray(np.where(np.isnan(A[:, c]), med_s[c], A[:, c]), dtype=np.float32)  # noqa: E731
+            imp = lambda A, c, _med=med_s: np.ascontiguousarray(np.where(np.isnan(A[:, c]), _med[c], A[:, c]), dtype=np.float32)  # noqa: E731
             # v2 recipe
             t0 = time.time()
             Xa, Xb = imp(Xs, idx_v2), imp(Xt, idx_v2)

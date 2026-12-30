@@ -26,11 +26,14 @@ from plotly.subplots import make_subplots
 import time
 import sys
 import os
+import logging
 from datetime import datetime, timedelta
 import base64
 from io import StringIO
 import warnings
 warnings.filterwarnings('ignore')
+
+log = logging.getLogger(__name__)
 
 # Add src to path
 sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'src'))
